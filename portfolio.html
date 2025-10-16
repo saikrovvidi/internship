@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Responsive Profile Containers</title>
+<style>
+  /* Reset and base */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0; padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+  }
+  a {
+    color: #0073e6;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* Main container max width for large screens */
+  .main-container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* First container: Details + Photo flex */
+  .container.first {
+    display: flex;
+    flex-wrap: wrap;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgb(0 0 0 / 0.12);
+    padding: 20px;
+    margin-bottom: 25px;
+    align-items: center;
+    gap: 20px;
+  }
+  .first .info {
+    flex: 1 1 300px;
+    min-width: 260px;
+  }
+  .first .info h2 {
+    margin-top: 0;
+  }
+  .first .info table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .first .info td {
+    padding: 6px 8px;
+    vertical-align: top;
+  }
+  .first .info td:first-child {
+    font-weight: bold;
+    width: 110px;
+  }
+  .first .photo {
+    flex: 0 0 160px;
+    text-align: center;
+  }
+  .first .photo img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ccc;
+  }
+
+  /* Profile container */
+  #profile {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgb(0 0 0 / 0.12);
+    padding: 20px;
+    margin-bottom: 25px;
+  }
+  #profile h2 {
+    margin-top: 0;
+  }
+
+  /* Grid container for collapsible boxes */
+  .grid-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+  }
+
+  /* Each box style */
+  .box {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 0.1);
+    flex: 1 1 300px;
+    min-width: 280px;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.3s ease;
+  }
+  .box:hover {
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.15);
+  }
+
+  /* Heading of each box with icon */
+  .box h2 {
+    display: flex;
+    align-items: center;
+    font-size: 1.25rem;
+    margin: 0;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+  }
+  .box h2 svg {
+    width: 24px;
+    height: 24px;
+    margin-right: 12px;
+    fill: #0073e6;
+    flex-shrink: 0;
+  }
+
+  /* Content hidden by default */
+  .content {
+    padding: 0 20px 20px 20px;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.35s ease, opacity 0.35s ease, padding 0.35s ease;
+  }
+  /* Content visible when expanded */
+  .content.expanded {
+    max-height: 2000px; /* large enough */
+    opacity: 1;
+    padding: 15px 20px 20px 20px;
+  }
+
+  /* Tables in content */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  table th, table td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+  }
+  table th {
+    background: #f0f0f0;
+  }
+
+  /* Responsive breakpoints */
+  @media (max-width: 960px) {
+    .box {
+      flex: 1 1 45%;
+      min-width: 260px;
+    }
+    .first {
+      gap: 15px;
+    }
+  }
+  @media (max-width: 600px) {
+    .box {
+      flex: 1 1 100%;
+      min-width: 100%;
+    }
+    .container.first {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .first .photo {
+      text-align: left;
+      margin-top: 15px;
+      flex: none;
+    }
+  }
+
+  /* Lists */
+  ul {
+    padding-left: 20px;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="main-container">
+
+    <!-- Container 1: Details with photo -->
+    <div class="container first" aria-label="Details container">
+      <div class="info">
+        <h2>Details</h2>
+        <table>
+          <tr><td>Name</td><td>:</td><td>K. Sai Sesha Phani</td></tr>
+          <tr><td>Email</td><td>:</td><td>saiseshaphani@gmail.com</td></tr>
+          <tr><td>Phone</td><td>:</td><td>+91 8143727599</td></tr>
+          <tr><td>LinkedIn</td><td>:</td><td><a href="#" target="_blank">LinkedIn Profile</a></td></tr>
+          <tr><td>CodeChef</td><td>:</td><td><a href="#" target="_blank">CodeChef Profile</a></td></tr>
+        </table>
+      </div>
+      <div class="photo">
+        <img src="C:\Users\Rishi\Downloads\IMG_20250223_091529.jpg" alt="sesha" />
+      </div>
+    </div>
+
+    <!-- Container 2: Profile -->
+    <div class="container" id="profile" aria-label="Profile container">
+      <h2>Profile</h2>
+      <p>A hard-working individual seeking a challenging position to gain work experience and utilize skills effectively while working towards organizational goals. Dedicated to fostering a safe and growth-oriented work environment.</p>
+    </div>
+
+    <!-- Collapsible containers grid -->
+    <div class="grid-container" aria-label="Collapsible profile sections">
+
+      <!-- Education -->
+      <div class="box" data-box="education" tabindex="0" role="button" aria-expanded="false" aria-controls="content-education" aria-label="Toggle Education details">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2z"/></svg>
+          Education
+        </h2>
+        <div class="content" id="content-education">
+          <table>
+            <thead>
+              <tr><th>Qualification</th><th>Year</th><th>CGPA / Percentage</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>B.Tech, Computer Science & Engineering<br><small>Sasi Institute of Technology & Engineering</small></td><td>2022 – 2026</td><td>CGPA: 8.8</td></tr>
+              <tr><td>Intermediate (MPC)<br><small>Sasi Junior College for Girls, Velivennu</small></td><td>2020 – 2022</td><td>Percentage: 95.4%</td></tr>
+              <tr><td>SSC Board<br><small>Smt. Annapurna Vidya Niketan, Velivennu</small></td><td>2020</td><td>Percentage: 97%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="box" data-box="skills" tabindex="0" role="button" aria-expanded="false" aria-controls="content-skills" aria-label="Toggle Skills details">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-7.32 4.5h4.43l-2-2H3a9 9 0 1 0 8-5z"/></svg>
+          Skills
+        </h2>
+        <div class="content" id="content-skills">
+          <h3>Technical Skills</h3>
+          <hr />
+          <table>
+            <tr><td><b>Programming Languages</b></td><td>:</td><td>C, Java, Python, SQL</td></tr>
+            <tr><td><b>Web Technologies</b></td><td>:</td><td>HTML, CSS, JavaScript</td></tr>
+            <tr><td><b>Database</b></td><td>:</td><td>MongoDB</td></tr>
+            <tr><td><b>Tools</b></td><td>:</td><td>Excel, Word, Jira</td></tr>
+          </table>
+          <div style="margin-top: 20px;">
+            <h3>Soft Skills</h3>
+            <hr />
+            <table style="margin-left: 20px;">
+              <tr><td>Effective communication</td></tr>
+              <tr><td>Team collaboration</td></tr>
+              <tr><td>Problem-solving</td></tr>
+              <tr><td>Time management</td></tr>
+              <tr><td>Adaptability</td></tr>
+              <tr><td>Attention to detail</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Courses -->
+      <div class="box" data-box="courses" tabindex="0" role="button" aria-expanded="false" aria-controls="content-courses" aria-label="Toggle Courses details">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H4v2h16V6zm0 4H4v2h16v-2zm0 4H4v2h16v-2z"/></svg>
+          Courses
+        </h2>
+        <div class="content" id="content-courses">
+          <table style="margin-left: 20px;">
+            <tr><td>UML</td></tr>
+            <tr><td>Software Engineering</td></tr>
+            <tr><td>DevOps</td></tr>
+            <tr><td>Computer Network</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Internships -->
+      <div class="box" data-box="internships" tabindex="0" role="button" aria-expanded="false" aria-controls="content-internships" aria-label="Toggle Internships details">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16h16V8l-6-6z"/></svg>
+          Internships
+        </h2>
+        <div class="content" id="content-internships">
+          <table>
+            <thead><tr><th>Name</th><th>Mode</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Cyber Security (AICTE) – Paloalto</td>
+                <td>Virtual</td>
+                <td>Completed a virtual internship in cyber security, learning techniques to protect systems from cyber threats.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="box" data-box="projects" tabindex="0" role="button" aria-expanded="false" aria-controls="content-projects" aria-label="Toggle Projects details">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 17.17V6a2 2 0 0 0-2-2H6v14h9.17L20 17.17z"/></svg>
+          Projects
+        </h2>
+        <div class="content" id="content-projects">
+          <table>
+            <thead><tr><th>Project Title</th><th>Description</th><th>Link</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Basic Web Pages using HTML & CSS</td>
+                <td>
+                  <ul>
+                    <li>Designed responsive web pages ensuring compatibility across screen sizes.</li>
+                    <li>Utilized Flexbox and CSS Grid for structured layouts.</li>
+                  </ul>
+                </td>
+                <td><a href="#" target="_blank">View Project</a></td>
+              </tr>
+              <tr>
+                <td>Responsive Book Store with MongoDB</td>
+                <td>
+                  <ul>
+                    <li>Built a web application using HTML, CSS, JavaScript for frontend.</li>
+                    <li>Used MongoDB to store book details including title, author, price, and description.</li>
+                  </ul>
+                </td>
+                <td><a href="#" target="_blank">View Project</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Certificates -->
+      <div class="box" data-box="certificates" tabindex="0" role="button" aria-expanded="false" aria-controls="content-certificates" aria-label="Toggle Certificates details">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5v-5L12 22 2 12v5z"/></svg>
+          Certificates
+        </h2>
+        <div class="content" id="content-certificates">
+          <table style="margin-left: 20px;">
+            <thead><tr><th>Portal</th><th>Language / Technology</th><th>Certificate Link</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>HackerRank</td>
+                <td>Python</td>
+                <td><a href="#" target="_blank">View Certificate</a></td>
+              </tr>
+              <tr>
+                <td>HackerRank</td>
+                <td>Java</td>
+                <td><a href="#" target="_blank">View Certificate</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Achievements -->
+      <div class="box" data-box="achievements" tabindex="0" role="button" aria-expanded="false" aria-controls="content-achievements" aria-label="Toggle Achievements details">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21 16.54 13.97 22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          Achievements
+        </h2>
+        <div class="content" id="content-achievements">
+          <ul>
+            <li>CodeChef Rating: 1114</li>
+            <li>Solved 800+ problems</li>
+            <li>Contest Contender- Silver Badgee</li>
+            <li>Problem Solver- Gold Badgee</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Hobbies -->
+      <div class="box" data-box="hobbies" tabindex="0" role="button" aria-expanded="false" aria-controls="content-hobbies" aria-label="Toggle Hobbies details">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5H7z"/></svg>
+          Hobbies
+        </h2>
+        <div class="content" id="content-hobbies">
+          <ul>
+            <li>Photography</li>
+            <li>Traveling</li>
+            <li>Story Writing</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Languages Known -->
+    <div class="box" data-box="languages" tabindex="0" role="button" aria-expanded="false" aria-controls="content-languages" aria-label="Toggle Languages Known details">
+    <h2>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 3.32 2.88 6 6.42 6.93L12 22l.58-6.07C16.12 15 19 12.32 19 9c0-3.87-3.13-7-7-7z"/></svg>
+        Languages Known
+    </h2>
+    <div class="content" id="content-languages">
+    <ul>
+      <li>English (Fluent)</li>
+      <li>Telugu (Native)</li>
+      <li>Hindi (Intermediate)</li>
+      <li>French (Basic)</li>
+    </ul>
+  </div>
+</div>
+
+
+
+
+    </div> <!-- grid-container -->
+
+  </div> <!-- main-container -->
+
+<script>
+  // Select all boxes
+  const boxes = document.querySelectorAll('.box');
+
+  boxes.forEach(box => {
+    // Add click event to toggle content
+    box.addEventListener('click', () => {
+      const content = box.querySelector('.content');
+      const isExpanded = content.classList.contains('expanded');
+
+      // Collapse all other boxes
+      boxes.forEach(otherBox => {
+        if (otherBox !== box) {
+          otherBox.querySelector('.content').classList.remove('expanded');
+          otherBox.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Toggle current box
+      if (isExpanded) {
+        content.classList.remove('expanded');
+        box.setAttribute('aria-expanded', 'false');
+      } else {
+        content.classList.add('expanded');
+        box.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    // Also support keyboard accessibility (Enter & Space)
+    box.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        box.click();
+      }
+    });
+  });
+</script>
+</body>
+</html>
