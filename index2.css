@@ -1,0 +1,484 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #afceed;
+  color: #333;
+  padding: 20px;
+}
+
+/* Main container layout */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Common styles for all containers and boxes */
+.container,
+.box {
+  background: #fff;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.container:hover,
+.box:hover {
+  border-color: #0078d4;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Headings and icons */
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0078d4;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+h2 svg {
+  width: 25px;
+  height: 25px;
+  fill: #0078d4;
+}
+
+/* --- DETAILS SECTION --- */
+.container.first {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+
+.container.first .info {
+  flex: 1 1 60%;
+}
+
+.container.first .photo {
+  flex: 1 1 35%;
+  text-align: right;
+}
+
+.container.first img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #0078d4;
+}
+#edu{
+  background: #ffffff;
+  border-right: 5px solid #0078d4;
+}
+#skills{
+  background: #ffffff;
+  border-left: 5px solid #0078d4;
+}
+#projects{
+  background: #ffffff;
+  border-right: 5px solid #0078d4;
+}
+#intern{
+  background: #ffffff;
+  border-right: 5px solid #0078d4;
+}
+#cert{
+  background: #ffffff;
+  border-right: 5px solid #0078d4;
+}
+#courses{
+  background: #ffffff;
+  border-right: 5px solid #0078d4;
+}
+#achiev{
+  background: #ffffff;
+  border-right: 5px solid #0078d4;
+}
+#lang{
+  background: #ffffff;
+  border-right: 5px solid #0078d4;
+}
+#hobb{
+  background: #ffffff;
+  border-right: 5px solid #0078d4;
+}
+/* --- PROFILE SECTION --- */
+.container.second {
+  background: #ffffff;
+  border-left: 5px solid #0078d4;
+}
+
+.container.second h2 {
+  color: #005fa3;
+  font-size: 1.4rem;
+}
+
+.container.second p {
+  line-height: 1.6;
+  margin-top: 10px;
+  color: #444;
+}
+
+/* --- COLLAPSIBLE BOXES --- */
+.box {
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.box .content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.box.active .content {
+  max-height: 1000px; /* enough for expanded content */
+}
+
+/* --- TABLE STYLING --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f0f4f8;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+th {
+  color: #0078d4;
+  font-weight: 600;
+}
+
+ul {
+  margin-left: 25px;
+  list-style-type: disc;
+}
+
+/* --- ROWS FOR MULTIPLE BOXES SIDE BY SIDE --- */
+.row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.row .box {
+  flex: 1 1 calc(33.33% - 20px);
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 992px) {
+  .row .box {
+    flex: 1 1 48%;
+  }
+}
+
+@media (max-width: 768px) {
+  .container.first {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .container.first .photo {
+    text-align: left;
+    margin-top: 10px;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+
+  .row .box {
+    width: 100%;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+}
+
+
+
+
+
+
+
+
+/* 🔹 Positioning the top-right control buttons
+
+
+/* 🔹 Icon buttons (settings + contact) */
+.icon-btn {
+  background-color: #005f99;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  transition: transform 0.2s, background-color 0.3s;
+}
+.icon-btn:hover {
+  background-color: #007acc;
+  transform: scale(1.1);
+}
+
+/* 🔹 Dropdown (Theme Selector) */
+.dropdown {
+  position: relative;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 45px;
+  background-color: white;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  overflow: hidden;
+  width: 160px;
+}
+.dropdown-content button {
+  background: none;
+  border: none;
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+.dropdown-content button:hover {
+  background-color: #f1f1f1;
+}
+.dropdown.show .dropdown-content {
+  display: block;
+}
+
+
+
+/* 🔹 Base Reset (optional for consistent layout) */
+
+
+/* 🔹 Position both buttons (settings + contact) side-by-side at top-right */
+.top-controls {
+  position: fixed;
+  top: 15px;
+  right: 20px; /* ✅ aligned to top-right */
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  z-index: 1000;
+}
+
+/* 🔹 Icon buttons (settings + contact) */
+.icon-btn {
+  background-color: #005f99;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  transition: transform 0.2s, background-color 0.3s;
+}
+.icon-btn:hover {
+  background-color: #007acc;
+  transform: scale(1.1);
+}
+
+/* 🔹 Dropdown (Theme Selector) */
+.dropdown {
+  position: relative;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0; /* ✅ dropdown opens below and aligned right */
+  top: 45px;
+  background-color: white;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  overflow: hidden;
+  width: 160px;
+}
+.dropdown-content button {
+  background: none;
+  border: none;
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+.dropdown-content button:hover {
+  background-color: #f1f1f1;
+}
+.dropdown.show .dropdown-content {
+  display: block;
+}
+
+/* 🔹 Contact dropdown container */
+.contact-dropdown {
+  position: relative;
+}
+.contact-form-container {
+  display: none;
+  position: absolute;
+  right: 0; /* ✅ form opens below contact button aligned right */
+  top: 45px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  padding: 15px;
+  width: 260px;
+}
+.contact-form-container h2 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #005f99;
+}
+.contact-form-container label {
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 6px;
+  display: block;
+}
+.contact-form-container input,
+.contact-form-container textarea {
+  width: 100%;
+  margin-top: 4px;
+  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+.contact-form-container textarea {
+  resize: vertical;
+}
+.contact-form-container.show {
+  display: block;
+}
+
+/* 🔹 Theme Styles */
+body.dark {
+  background-color: #121212;
+  color: #f4f4f4;
+}
+body.light {
+  background-color: #ffffff;
+  color: #333;
+}
+body.default {
+  background-color: #afceed;
+  color: #333;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 🔹 Submit Button Styling */
+.btn {
+  display: inline-block;
+  background-color: #005f99;      /* main color */
+  color: #fff;
+  border: none;
+  border-radius: 6px;             /* curved edges */
+  padding: 10px 20px;             /* rectangle shape */
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+/* 🔹 Hover Effect */
+.btn:hover {
+  background-color: #007acc;      /* brighter blue on hover */
+  transform: translateY(-2px);    /* slight lift effect */
+  box-shadow: 0 5px 10px rgba(0,0,0,0.25);
+}
+
+/* 🔹 Active/Pressed Effect */
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Optional — to make it look consistent inside contact form */
+/* 🔹 Submit Button Styling */
+.btn {
+  background-color: #005f99;      /* main color */
+  color: #fff;
+  border: lightgoldenrodyellow;
+  border-radius: 6px;             /* curved edges */
+  padding: 10px 20px;             /* rectangle shape */
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+/* 🔹 Hover Effect */
+.btn:hover {
+  background-color: #007acc;      /* brighter blue on hover */
+  transform: translateY(-2px);    /* slight lift effect */
+  box-shadow: 0 5px 10px rgba(0,0,0,0.25);
+}
+
+
+/* Optional — to make it look consistent inside contact form */
+.contact-form-container .btn {
+  width: 100%;
+  margin-top: 10px;
+}
+

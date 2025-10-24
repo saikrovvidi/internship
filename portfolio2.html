@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Profile Containers</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="main-container">
+    <div class="top-controls">
+      <div class="dropdown">
+        <button id="settingsBtn" class="icon-btn" title="Settings">
+          ⚙️
+        </button>
+        <div class="dropdown-content" id="themeMenu">
+          <button data-theme="default">Default</button>
+          <button data-theme="dark">Dark Mode</button>
+          <button data-theme="light">Light Mode</button>
+        </div>
+      </div>
+
+      <!-- Contact Toggle -->
+      <div class="contact-dropdown">
+        <button id="contactBtn" class="icon-btn" title="Contact Me">✉️</button>
+        <div class="contact-form-container" id="contactContainer">
+          <h2>Contact Me</h2>
+          <form id="contactForm">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Your Name">
+
+            <label for="email">Your Email</label>
+            <input type="email" id="email" placeholder="Your Email">
+
+            <label for="message">Your Message</label>
+            <textarea id="message" placeholder="Your Message"></textarea>
+
+            <button type="submit" class="btn">Submit</button>
+          </form>
+          <p id="feedback"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Details -->
+    <div class="container first" aria-label="Details container">
+       <div class="info"> 
+        <h2>Details</h2> 
+        <table>
+           <tr><td>Name</td><td>:</td><td>K. Sai Sesha Phani</td></tr> 
+           <tr><td>Email</td><td>:</td><td>saiseshaphani@gmail.com</td></tr>
+            <tr><td>Phone</td><td>:</td><td>+91 8143727599</td></tr> 
+            <tr><td>LinkedIn</td><td>:</td><td><a href="#" target="_blank">LinkedIn Profile</a></td></tr>
+             <tr><td>CodeChef</td><td>:</td><td><a href="#" target="_blank">CodeChef Profile</a></td></tr>
+        </table> 
+      </div>
+      <div class="photo"> 
+        <img src="C:\Users\Rishi\Downloads\IMG_20250223_091529.jpg" alt="sesha" /> 
+      </div> 
+    </div>
+
+    <!-- Profile -->
+    <div class="container second">
+      <h2> Profile</h2>
+      <p>A hard-working individual seeking a challenging position to gain experience and utilize skills effectively while contributing to organizational success.</p>
+    </div>
+
+    <!-- Education -->
+    <div class="box" id="edu" data-box="education">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2z"/></svg>Education</h2>
+      <div class="content">
+        <table>
+          <thead><tr><th>Qualification</th><th>Year</th><th>CGPA / %</th></tr></thead>
+          <tbody>
+            <tr><td>B.Tech, CSE<br><small>Sasi Institute of Technology</small></td><td>2022–26</td><td>8.8</td></tr>
+            <tr><td>Intermediate (MPC)<br><small>Sasi Junior College</small></td><td>2020–22</td><td>95.4%</td></tr>
+            <tr><td>SSC Board<br><small>Smt. Annapurna Vidya Niketan</small></td><td>2020</td><td>97%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="box" id="skills" data-box="skills">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-7.32 4.5h4.43l-2-2H3a9 9 0 1 0 8-5z"/></svg> Skills</h2>
+      <div class="content">
+        <h3>Technical Skills</h3>
+        <table>
+          <tr><td><b>Programming</b></td><td>: C, Java, Python, SQL</td></tr>
+          <tr><td><b>Web</b></td><td>: HTML, CSS, JavaScript</td></tr>
+          <tr><td><b>Database</b></td><td>: MongoDB</td></tr>
+          <tr><td><b>Tools</b></td><td>: Excel, Word, Jira</td></tr>
+        </table>
+        <h3>Soft Skills</h3>
+        <ul>
+          <li>Communication</li>
+          <li>Problem Solving</li>
+          <li>Leadership</li>
+          <li>Teamwork</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="box" id="projects" data-box="projects">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 17.17V6a2 2 0 0 0-2-2H6v14h9.17L20 17.17z"/></svg>Projects</h2>
+      <div class="content">
+        <table>
+          <thead><tr><th>Title</th><th>Description</th><th>Link</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Basic Web Pages</td>
+              <td>Designed responsive pages using HTML & CSS.</td>
+              <td><a href="">pages</a></td>
+            </tr>
+            <tr>
+              <td>Responsive Book Store</td>
+              <td>Developed using HTML, CSS, JS & MongoDB.</td>
+              <td><a href="">store</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Row 1 -->
+    <div class="row">
+      <div class="box" id="intern" data-box="internships">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16h16V8l-6-6z"/></svg>Internships</h2>
+        <div class="content">
+          <p><b>Cyber Security (AICTE – Paloalto)</b></p>
+          <p>Completed virtual internship focusing on system protection.</p>
+        </div>
+      </div>
+
+      <div class="box" id="cert" data-box="certificates">
+        <h2> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5v-5L12 22 2 12v5z"/></svg>Certificates</h2>
+        <div class="content">
+          <ul>
+            <li>HackerRank – SQL</li>
+            <li>NPTEL – Java</li>
+            <li>NGreat Learning – CSS</li>
+            <li>CodeChef – Javascript</li>
+            <li>Infosys SpringBoard – HTML</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box" id="courses" data-box="courses">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H4v2h16V6zm0 4H4v2h16v-2zm0 4H4v2h16v-2z"/></svg>Courses</h2>
+        <div class="content">
+          <ul>
+            <li>UML</li><li>Software Engineering</li><li>DevOps</li><li>Computer Networks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row">
+      <div class="box" id="achiev" data-box="achievements">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21 16.54 13.97 22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>Achievements</h2>
+        <div class="content">
+          <ul>
+            <li>CodeChef Rating: 1114</li>
+            <li>Solved 800+ problems</li>
+            <li>Contest Contender – Silver Badge</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box" id="lang" data-box="languages">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 3.32 2.88 6 6.42 6.93L12 22l.58-6.07C16.12 15 19 12.32 19 9c0-3.87-3.13-7-7-7z"/></svg> Languages Known</h2>
+        <div class="content">
+          <ul>
+            <li>Telugu (Native)</li>
+            <li>English (Fluent)</li>
+            <li>Hindi (Intermediate)</li>
+            <li>Japanese (Basic)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box" id="hobb" data-box="hobbies">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5H7z"/></svg>Hobbies</h2>
+        <div class="content">
+          <ul>
+            <li>Photography</li>
+            <li>Traveling</li>
+            <li>Story Writing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+
+
+<script>
+  // 🔹 VARIABLES & DATA TYPES
+  let count = 0;
+
+  // 🔹 FUNCTIONS
+  function updateCounter() {
+    document.getElementById('counter').textContent = count;
+  }
+
+  // 🔹 EVENT HANDLING
+  const incrementBtn = document.getElementById('incrementBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  if (incrementBtn && resetBtn) {
+    incrementBtn.addEventListener('click', () => {
+      count++;
+      updateCounter();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      count = 0;
+      updateCounter();
+    });
+  }
+
+  // 🔹 Change Profile Text Dynamically
+  const changeTextBtn = document.getElementById('changeTextBtn');
+  if (changeTextBtn) {
+    changeTextBtn.addEventListener('click', () => {
+      const profileText = document.getElementById('profileText');
+      profileText.textContent =
+        "Motivated coder passionate about web development and creative design!";
+    });
+  }
+
+  // 🔹 Basic Form Validation
+  const form = document.getElementById('contactForm');
+  const feedback = document.getElementById('feedback');
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        feedback.textContent = "⚠️ Please fill out all fields.";
+        feedback.style.color = "red";
+      } else if (!email.includes('@')) {
+        feedback.textContent = "⚠️ Enter a valid email address.";
+        feedback.style.color = "red";
+      } else {
+        feedback.textContent = "✅ Message sent successfully!";
+        feedback.style.color = "green";
+        form.reset();
+      }
+    });
+  }
+
+  // 🔹 Box Toggle Animation (existing)
+  const boxes = document.querySelectorAll('.box');
+  boxes.forEach((box) => {
+    box.addEventListener('click', () => {
+      const isActive = box.classList.contains('active');
+      boxes.forEach((b) => b.classList.remove('active'));
+      if (!isActive) box.classList.add('active');
+    });
+  });
+
+  // 🔹 THEME DROPDOWN FUNCTIONALITY
+  const settingsBtn = document.getElementById('settingsBtn');
+  const dropdown = settingsBtn ? settingsBtn.parentElement : null;
+
+  // 🔹 CONTACT FORM TOGGLE
+  const contactBtn = document.getElementById('contactBtn');
+  const contactContainer = document.getElementById('contactContainer');
+
+  if (settingsBtn && dropdown && contactBtn && contactContainer) {
+    // ⚙️ Theme button click
+    settingsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+
+      // Close contact form if open
+      contactContainer.classList.remove('show');
+
+      // Toggle theme dropdown
+      dropdown.classList.toggle('show');
+    });
+
+    // ✉️ Contact button click
+    contactBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+
+      // Close theme dropdown if open
+      dropdown.classList.remove('show');
+
+      // Toggle contact form
+      contactContainer.classList.toggle('show');
+    });
+
+    // Theme switching buttons
+    const themeButtons = document.querySelectorAll('#themeMenu button');
+    themeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const theme = btn.getAttribute('data-theme');
+        document.body.className = theme;
+        dropdown.classList.remove('show');
+      });
+    });
+
+    // Close dropdown or form when clicking outside
+    window.addEventListener('click', (e) => {
+      const clickedInsideDropdown =
+        dropdown.contains(e.target) || settingsBtn.contains(e.target);
+      const clickedInsideContact =
+        contactContainer.contains(e.target) || contactBtn.contains(e.target);
+
+      if (!clickedInsideDropdown) dropdown.classList.remove('show');
+      if (!clickedInsideContact) contactContainer.classList.remove('show');
+    });
+  }
+</script>
+</body>
+</html>
